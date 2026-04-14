@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCBridge Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="app-header">
+    <h1>MCBridge Builder</h1>
+  </header>
+
+  <main id="app">
+    <!-- Bridge endpoint inputs -->
+    <section id="input-panel">
+      <fieldset id="endpoint-a">
+        <legend>Endpoint A (2 points)</legend>
+        <div class="point-input" data-point="a1">
+          <label>A1: <input type="number" name="a1x" placeholder="x"> <input type="number" name="a1y" placeholder="y"> <input type="number" name="a1z" placeholder="z"></label>
+        </div>
+        <div class="point-input" data-point="a2">
+          <label>A2: <input type="number" name="a2x" placeholder="x"> <input type="number" name="a2y" placeholder="y"> <input type="number" name="a2z" placeholder="z"></label>
+        </div>
+      </fieldset>
+
+      <fieldset id="endpoint-b">
+        <legend>Endpoint B (2 points)</legend>
+        <div class="point-input" data-point="b1">
+          <label>B1: <input type="number" name="b1x" placeholder="x"> <input type="number" name="b1y" placeholder="y"> <input type="number" name="b1z" placeholder="z"></label>
+        </div>
+        <div class="point-input" data-point="b2">
+          <label>B2: <input type="number" name="b2x" placeholder="x"> <input type="number" name="b2y" placeholder="y"> <input type="number" name="b2z" placeholder="z"></label>
+        </div>
+      </fieldset>
+
+      <!-- Curve settings -->
+      <fieldset id="curve-settings">
+        <legend>Curve</legend>
+        <label>Type:
+          <select id="curve-type">
+            <option value="convex">Convex (catenary)</option>
+            <option value="concave">Concave (parabolic arch)</option>
+          </select>
+        </label>
+        <label>Sag ratio:
+          <input type="range" id="sag-ratio" min="0.1" max="0.5" step="0.01" value="0.2">
+          <output id="sag-ratio-value">0.2</output>
+        </label>
+      </fieldset>
+
+      <!-- Block palette -->
+      <fieldset id="block-palette">
+        <legend>Block Palette</legend>
+        <label><input type="checkbox" name="block-full" checked disabled> Full block (1.0)</label>
+        <label><input type="checkbox" name="block-slab"> Slab (0.5)</label>
+        <label><input type="checkbox" name="block-stair"> Stair (0.5)</label>
+        <label><input type="checkbox" name="block-trapdoor"> Trapdoor (0.1875)</label>
+      </fieldset>
+
+      <button id="btn-generate">Generate Bridge</button>
+      <button id="btn-export">Export CSV</button>
+
+      <!-- Error display -->
+      <div id="error-display" class="hidden"></div>
+    </section>
+
+    <!-- 3D viewport -->
+    <section id="viewport-3d">
+      <canvas id="canvas-3d"></canvas>
+      <div id="tooltip-3d" class="hidden"></div>
+    </section>
+
+    <!-- Horizontal splitter between 3D and 2D -->
+    <div id="splitter-h" title="Drag to resize"></div>
+
+    <!-- 2D layer view -->
+    <section id="viewport-2d">
+      <canvas id="canvas-2d"></canvas>
+      <div id="layer-nav">
+        <button id="btn-layer-prev">&larr;</button>
+        <span id="layer-indicator">Layer 0</span>
+        <button id="btn-layer-next">&rarr;</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./node_modules/three/build/three.module.js",
+      "three/addons/": "./node_modules/three/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

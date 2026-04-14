@@ -1,0 +1,17 @@
+{
+  "name": "mcbridge-builder",
+  "version": "1.0.0",
+  "description": "Minecraft bridge generator with catenary/parabolic curves and voxelization",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve .",
+    "typecheck": "npx tsc --noEmit --allowJs --checkJs --moduleResolution node --target es2022 --module es2022 src/*.js"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.4"
+  },
+  "license": "MIT"
+}
