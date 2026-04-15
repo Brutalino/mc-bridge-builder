@@ -85,11 +85,13 @@
     </section>
   </main>
 
+  <!-- 💡 INSIGHT: node_modules is gitignored, so GitHub Pages can't serve it.
+       Using cdn.jsdelivr.net which mirrors npm packages and serves ES modules natively. -->
   <script type="importmap">
   {
     "imports": {
-      "three": "./node_modules/three/build/three.module.js",
-      "three/addons/": "./node_modules/three/examples/jsm/"
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
     }
   }
   </script>
